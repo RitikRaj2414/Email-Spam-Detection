@@ -6,9 +6,9 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
 
-# ==========================================
+
 # 1. LOAD DATASET
-# ==========================================
+
 
 df = pd.read_csv("emails.csv")
 
@@ -16,17 +16,17 @@ print("Dataset loaded successfully!")
 print("Total emails:", len(df))
 
 
-# ==========================================
+
 # 2. SEPARATE FEATURES AND LABEL
-# ==========================================
+
 
 X = df["text"]
 y = df["spam"]
 
 
-# ==========================================
+
 # 3. SPLIT DATA INTO TRAINING AND TESTING
-# ==========================================
+
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -40,9 +40,9 @@ print("Training emails:", len(X_train))
 print("Testing emails:", len(X_test))
 
 
-# ==========================================
+
 # 4. CONVERT TEXT INTO NUMBERS USING TF-IDF
-# ==========================================
+
 
 vectorizer = TfidfVectorizer(
     lowercase=True,
@@ -54,9 +54,9 @@ X_train_tfidf = vectorizer.fit_transform(X_train)
 X_test_tfidf = vectorizer.transform(X_test)
 
 
-# ==========================================
+
 # 5. TRAIN NAIVE BAYES MODEL
-# ==========================================
+
 
 model = MultinomialNB()
 
@@ -65,9 +65,9 @@ model.fit(X_train_tfidf, y_train)
 print("Model training completed!")
 
 
-# ==========================================
+
 # 6. TEST MODEL
-# ==========================================
+
 
 y_pred = model.predict(X_test_tfidf)
 
@@ -81,9 +81,9 @@ print("Confusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
 
 
-# ==========================================
+
 # 7. FUNCTION TO PREDICT NEW EMAILS
-# ==========================================
+
 
 def predict_email(email):
 
@@ -97,9 +97,8 @@ def predict_email(email):
         return "NOT SPAM"
 
 
-# ==========================================
 # 8. TEST WITH A NEW EMAIL
-# ==========================================
+
 
 print("\n" + "=" * 50)
 print("       SPAM EMAIL DETECTOR")
