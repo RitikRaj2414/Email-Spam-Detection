@@ -7,9 +7,9 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score
 
 
-# ==========================================
+
 # PAGE SETTINGS
-# ==========================================
+
 
 st.set_page_config(
     page_title="Spam Email Detector",
@@ -17,9 +17,9 @@ st.set_page_config(
 )
 
 
-# ==========================================
+
 # TITLE
-# ==========================================
+
 
 st.title("📧 Spam Email Detector")
 
@@ -29,9 +29,9 @@ st.write(
 )
 
 
-# ==========================================
+
 # TRAIN MODEL
-# ==========================================
+
 
 @st.cache_resource
 def train_model():
@@ -81,16 +81,16 @@ def train_model():
 model, vectorizer, accuracy = train_model()
 
 
-# ==========================================
+
 # SHOW MODEL ACCURACY
-# ==========================================
+
 
 st.info(f"🤖 Model Accuracy: {accuracy * 100:.2f}%")
 
 
-# ==========================================
+
 # EMAIL INPUT
-# ==========================================
+
 
 email = st.text_area(
     "Enter your email:",
@@ -99,9 +99,9 @@ email = st.text_area(
 )
 
 
-# ==========================================
+
 # PREDICTION
-# ==========================================
+
 
 if st.button("🔍 Check Email"):
 
